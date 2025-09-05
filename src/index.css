@@ -4,28 +4,42 @@
 
 @layer base {
   * {
-    border-color: hsl(210, 30%, 85%);
+    @apply border-gray-200;
   }
   
   body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    @apply bg-bg text-text-primary;
+    font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
 
 @layer components {
-  .container-app {
+  .container {
     @apply max-w-6xl mx-auto px-6;
   }
   
-  .text-display {
-    @apply text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight;
+  .animate-fade-in {
+    animation: fadeIn 250ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   
-  .text-heading1 {
-    @apply text-2xl sm:text-3xl font-semibold leading-tight;
+  .animate-slide-up {
+    animation: slideUp 250ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  
-  .text-body {
-    @apply text-base font-normal leading-7;
-  }
+}
+
+.react-calendar {
+  @apply bg-surface border border-gray-200 rounded-lg p-4 shadow-card;
+}
+
+.react-calendar__tile {
+  @apply p-2 rounded-md transition-colors;
+}
+
+.react-calendar__tile:enabled:hover,
+.react-calendar__tile:enabled:focus {
+  @apply bg-primary/10;
+}
+
+.react-calendar__tile--active {
+  @apply bg-primary text-white;
 }

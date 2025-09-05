@@ -15,6 +15,7 @@ export default {
         'text-secondary': 'hsl(210, 30%, 45%)',
       },
       borderRadius: {
+        'xs': '4px',
         'sm': '6px',
         'md': '10px',
         'lg': '16px',
